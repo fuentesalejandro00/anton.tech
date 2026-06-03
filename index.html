@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anton Tech — Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #0A0A0A;
+    --paper:  #F5F4F0;
+    --red:    #D13000;
+    --rule:   rgba(10,10,10,0.12);
+    --rule-heavy: rgba(10,10,10,0.85);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    cursor: default;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+    padding: 0 3rem;
+    height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo svg { height: 20px; width: auto; }
+  .nav-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; letter-spacing: 0.06em;
+    color: var(--ink); line-height: 1;
+  }
+  .nav-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; color: var(--red);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    border: 1px solid var(--red); padding: 2px 7px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink);
+    text-decoration: none; opacity: 0.4; transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* ── GRID SYSTEM ── */
+  .page { padding-top: 52px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+
+  section { border-bottom: 2px solid var(--ink); }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--red); display: block; margin-bottom: 1.5rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; place-items: end start;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+    background: var(--paper);
+  }
+  .hero-number {
+    position: absolute; top: 52px; right: 3rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(30vw, 40vw, 480px);
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(10,10,10,0.07);
+    line-height: 0.85;
+    user-select: none; pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-kicker {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-kicker::before { content: ''; width: 32px; height: 1px; background: var(--red); display: block; }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 13vw, 14rem);
+    letter-spacing: 0.01em; line-height: 0.88;
+    color: var(--ink);
+  }
+  .hero-title span { color: var(--red); }
+  .hero-bottom {
+    margin-top: 4rem; padding-top: 2rem;
+    border-top: 1px solid var(--rule-heavy);
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .hero-stat label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.4; display: block; margin-bottom: 6px;
+  }
+  .hero-stat span { font-size: 14px; font-weight: 500; }
+
+  /* ── SECTION HEADERS ── */
+  .sec-header {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid var(--rule);
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 3rem; align-items: end;
+  }
+  .sec-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem; line-height: 1; color: var(--ink);
+    opacity: 0.08; align-self: start;
+  }
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    letter-spacing: 0.02em; line-height: 0.9;
+    color: var(--ink);
+  }
+  .sec-desc {
+    font-size: 1rem; font-weight: 300; line-height: 1.7;
+    color: var(--ink); opacity: 0.55; max-width: 55ch;
+    margin-top: 1.25rem;
+  }
+
+  /* ── MONOGRAM ── */
+  #monograma { }
+  .mono-stage {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule);
+  }
+  .mono-cell {
+    padding: 4rem 3rem;
+    display: flex; flex-direction: column;
+    align-items: flex-start; justify-content: space-between;
+    min-height: 260px;
+    border-right: 1px solid var(--rule);
+  }
+  .mono-cell:last-child { border-right: none; }
+  .mono-cell.inv { background: var(--ink); }
+  .mono-cell.accent { background: var(--red); }
+  .mono-cell svg { height: 72px; width: auto; }
+  .mono-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.4; margin-top: 2rem;
+  }
+  .mono-cell.inv .mono-cell-label { color: #fff; opacity: 0.3; }
+  .mono-cell.accent .mono-cell-label { color: #fff; opacity: 0.6; }
+
+  .anatomy-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--rule);
+  }
+  .anatomy-left {
+    padding: 5rem 3rem;
+    border-right: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper);
+  }
+  .anatomy-right {
+    padding: 4rem 3rem;
+  }
+  .anatomy-item {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid; grid-template-columns: 56px 1fr;
+    gap: 1.5rem;
+  }
+  .anatomy-item:last-child { border-bottom: none; }
+  .anatomy-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; color: var(--ink); opacity: 0.1;
+    line-height: 1;
+  }
+  .anatomy-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .anatomy-item p  { font-size: 13px; opacity: 0.5; line-height: 1.6; font-weight: 300; }
+
+  /* ── LOGOS ── */
+  #logos { }
+  .logo-stage {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--rule);
+  }
+  .logo-cell {
+    padding: 4rem 3rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 220px;
+    border-right: 1px solid var(--rule);
+  }
+  .logo-cell:nth-child(2n) { border-right: none; }
+  .logo-cell svg { width: 100%; max-width: 400px; height: auto; }
+  .logo-cell-bg-white  { background: #fff; }
+  .logo-cell-bg-paper  { background: var(--paper); }
+  .logo-cell-bg-ink    { background: var(--ink); }
+  .logo-cell-bg-red    { background: var(--red); }
+  .logo-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0.35; margin-top: 2rem;
+  }
+  .logo-cell-bg-ink .logo-cell-label,
+  .logo-cell-bg-red  .logo-cell-label { color: #fff; }
+
+  .logo-vert-stage {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule);
+  }
+  .logo-vert-cell {
+    padding: 3rem 2rem;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 300px;
+    border-right: 1px solid var(--rule);
+  }
+  .logo-vert-cell:last-child { border-right: none; }
+  .logo-vert-cell svg { width: 100%; height: auto; }
+  .logo-vert-cell .logo-cell-label { margin-top: 1.5rem; }
+  .logo-vert-cell.logo-cell-bg-ink .logo-cell-label,
+  .logo-vert-cell.logo-cell-bg-red  .logo-cell-label { color: #fff; }
+
+  .sub-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 1.5rem 3rem; opacity: 0.4;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ── COLOR ── */
+  #color { }
+  .color-stage {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    border-top: 1px solid var(--rule);
+    height: 280px;
+  }
+  .color-cell {
+    padding: 2rem 2.5rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    border-right: 1px solid var(--rule);
+  }
+  .color-cell:last-child { border-right: none; }
+  .color-cell h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; letter-spacing: 0.04em; line-height: 1;
+    margin-bottom: 4px;
+  }
+  .color-cell .hex {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; opacity: 0.65;
+    margin-bottom: 6px; display: block;
+  }
+  .color-cell p { font-size: 12px; opacity: 0.5; line-height: 1.5; font-weight: 300; }
+
+  .color-row2 {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule);
+    height: 160px;
+  }
+  .color-row2 .color-cell { height: 160px; }
+
+  .color-usage-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule);
+  }
+  .cu-cell {
+    padding: 2.5rem 3rem;
+    border-right: 1px solid var(--rule);
+  }
+  .cu-cell:last-child { border-right: none; }
+  .cu-dot { width: 10px; height: 10px; border-radius: 50%; margin-bottom: 1.25rem; }
+  .cu-cell h4 { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+  .cu-cell p  { font-size: 12px; opacity: 0.5; line-height: 1.6; font-weight: 300; }
+
+  /* ── TIPOGRAFÍA ── */
+  #tipografia { }
+  .type-hero {
+    padding: 5rem 3rem;
+    border-top: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .type-display-sample {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 11rem);
+    letter-spacing: 0.02em; line-height: 0.88;
+    color: var(--ink);
+  }
+  .type-display-sample span { color: var(--red); }
+  .type-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    opacity: 0.35; margin-top: 1rem;
+  }
+
+  .type-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--rule);
+  }
+  .type-cell {
+    padding: 3rem;
+    border-right: 1px solid var(--rule);
+  }
+  .type-cell:last-child { border-right: none; }
+  .type-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 2rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule);
+  }
+  .type-scale-row {
+    display: grid; grid-template-columns: 100px 1fr;
+    align-items: baseline; gap: 1rem;
+    padding: 1.25rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .type-scale-row:last-child { border-bottom: none; }
+  .ts-label {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.35;
+  }
+
+  /* ── SUBMARCAS ── */
+  #submarcas { }
+  .submarca-stage {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule);
+  }
+  .sub-card {
+    border-right: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .sub-card:last-child { border-right: none; }
+  .sub-card-top {
+    padding: 3rem;
+    min-height: 200px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sub-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid currentColor;
+    align-self: flex-start;
+  }
+  .sub-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; letter-spacing: 0.02em; line-height: 0.95;
+    margin-top: 1.5rem;
+  }
+  .sub-card-body {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .sub-card-body p { font-size: 12px; opacity: 0.5; line-height: 1.7; font-weight: 300; margin-bottom: 1rem; }
+  .sub-card-body ul { list-style: none; }
+  .sub-card-body li {
+    font-size: 11px; opacity: 0.45; padding: 5px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sub-card-body li::before { content: '→'; color: var(--red); opacity: 1; }
+
+  /* ── APLICACIONES ── */
+  #aplicaciones { background: var(--ink); color: #fff; }
+  #aplicaciones .sec-title { color: #fff; }
+  #aplicaciones .sec-desc  { color: #fff; }
+  #aplicaciones .eyebrow   { }
+  #aplicaciones .sec-header { border-bottom-color: rgba(255,255,255,0.1); }
+  #aplicaciones .sec-num   { color: #fff; }
+
+  .app-stage {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .app-cell {
+    border-right: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+  }
+  .app-cell:nth-child(2n) { border-right: none; }
+  .app-cell.full { grid-column: 1 / -1; border-right: none; }
+  .app-cell-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    padding: 1rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Business card */
+  .bc-wrap { padding: 2.5rem; min-height: 200px; }
+  .bc-front { background: var(--paper); padding: 2.5rem; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; }
+  .bc-back  { background: var(--ink); border: 1px solid rgba(255,255,255,0.08); padding: 2.5rem; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+  .bc-name  { font-weight: 700; font-size: 14px; color: var(--ink); }
+  .bc-role  { font-size: 11px; color: #5A7E96; margin-top: 2px; }
+  .bc-contact { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--red); margin-top: 8px; }
+  .bc-back-url { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.35); }
+  .bc-back-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: rgba(255,255,255,0.2); }
+
+  /* Web mockup */
+  .web-wrap { background: #0A0A0A; }
+  .web-bar  { background: rgba(255,255,255,0.04); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .web-hero-pad { padding: 2.5rem 2rem 1.5rem; }
+  .web-kicker { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+  .web-h1 { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 0.02em; color: #fff; line-height: 0.9; }
+  .web-sub { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 8px; }
+  .web-cta { display: inline-flex; align-items: center; gap: 6px; background: var(--red); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 18px; margin-top: 1.25rem; }
+  .web-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 1.5rem; background: rgba(255,255,255,0.06); }
+  .web-tile { background: #0A0A0A; padding: 14px; }
+  .web-tile-n { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--red); line-height: 1; }
+  .web-tile-t { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .web-tile-s { font-size: 10px; color: rgba(255,255,255,0.25); margin-top: 2px; }
+
+  /* Email sig */
+  .email-wrap { background: var(--paper); padding: 2.5rem; }
+  .email-from { font-size: 11px; color: #888; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .email-body { font-size: 13px; color: #222; line-height: 1.7; margin-bottom: 1.5rem; }
+  .email-sig  { padding-top: 1rem; border-top: 2px solid var(--ink); display: flex; align-items: flex-start; gap: 1.25rem; }
+  .sig-name  { font-weight: 700; font-size: 13px; color: var(--ink); text-transform: uppercase; letter-spacing: 0.04em; }
+  .sig-role  { font-size: 11px; color: #888; margin-top: 2px; }
+  .sig-url   { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--red); margin-top: 6px; display: block; }
+
+  /* Badges */
+  .badges-wrap { background: var(--ink); padding: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .at-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .at-badge svg { height: 16px; width: auto; }
+
+  /* ── USO CORRECTO ── */
+  #uso { }
+  .uso-stage {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule);
+  }
+  .uso-card { border-right: 1px solid var(--rule); }
+  .uso-card:nth-child(3n) { border-right: none; }
+  .uso-card:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  .uso-visual {
+    min-height: 160px; display: flex;
+    align-items: center; justify-content: center;
+    padding: 2.5rem;
+  }
+  .uso-footer {
+    padding: 1.25rem 1.75rem;
+    border-top: 1px solid var(--rule);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .uso-ok  { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: #1A7A3E; flex-shrink: 0; }
+  .uso-no  { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--red); flex-shrink: 0; }
+  .uso-footer p { font-size: 12px; opacity: 0.5; line-height: 1.5; font-weight: 300; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 5rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem; align-items: end;
+    border-top: 4px solid var(--red);
+  }
+  .footer-brand svg { height: 36px; width: auto; margin-bottom: 1.5rem; }
+  .footer-brand p { font-size: 12px; color: rgba(255,255,255,0.25); line-height: 1.7; }
+  .footer-col h5 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
+    letter-spacing: 0.08em; color: rgba(255,255,255,0.3);
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.2); padding: 4px 0; letter-spacing: 0.06em; }
+  .footer-meta {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    color: rgba(255,255,255,0.2); letter-spacing: 0.12em;
+    text-transform: uppercase; text-align: right;
+    grid-column: 3; align-self: end; line-height: 2;
+  }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── HELPERS ── */
+  .hr-heavy { border: none; border-top: 2px solid var(--ink); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 0; }
+    .section-inner { padding: 0 1.5rem; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    .mono-stage { grid-template-columns: 1fr; }
+    .mono-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+    .anatomy-grid { grid-template-columns: 1fr; }
+    .anatomy-left { display: none; }
+    .logo-stage { grid-template-columns: 1fr; }
+    .logo-cell { border-right: none; border-bottom: 1px solid var(--rule); }
+    .logo-vert-stage { grid-template-columns: 1fr 1fr; }
+    .color-stage { grid-template-columns: 1fr; height: auto; }
+    .color-row2 { grid-template-columns: 1fr 1fr; height: auto; }
+    .color-usage-row { grid-template-columns: 1fr; }
+    .type-grid { grid-template-columns: 1fr; }
+    .submarca-stage { grid-template-columns: 1fr; }
+    .app-stage { grid-template-columns: 1fr; }
+    .uso-stage { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+    .footer-meta { text-align: left; grid-column: 1; }
+    .hero-number { font-size: 45vw; }
+    .hero-bottom { grid-template-columns: 1fr 1fr; }
+    .sec-header { grid-template-columns: 1fr; }
+    .sec-num { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" aria-label="Anton Tech">
+      <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+      <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+      <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+    </svg>
+    <span class="nav-name">Anton Tech</span>
+    <span class="nav-tag">Brand Guidelines</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#monograma">Símbolo</a></li>
+    <li><a href="#logos">Logos</a></li>
+    <li><a href="#color">Color</a></li>
+    <li><a href="#tipografia">Tipo</a></li>
+    <li><a href="#submarcas">Submarcas</a></li>
+    <li><a href="#aplicaciones">Apps</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<section id="hero" style="border-bottom:2px solid var(--ink);">
+  <div class="hero-number">AT</div>
+  <div class="hero-content">
+    <div class="hero-kicker">Anton Tech · Identidad de marca · 2025</div>
+    <h1 class="hero-title">MANUAL<br>DE<br><span>MARCA.</span></h1>
+    <div class="hero-bottom">
+      <div class="hero-stat"><label>Versión</label><span>1.0 — 2025</span></div>
+      <div class="hero-stat"><label>Mercados</label><span>Enterprise · Hogar</span></div>
+      <div class="hero-stat"><label>Tipografía</label><span>Bebas Neue + DM Sans</span></div>
+      <div class="hero-stat"><label>Acento</label><span style="color:var(--red); font-weight:700;">#D13000</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ MONOGRAMA ══════════════════════════════ -->
+<section id="monograma">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="sec-num">01</div>
+      <div>
+        <span class="eyebrow">Símbolo</span>
+        <h2 class="sec-title">EL MONOGRAMA<br>A·T</h2>
+        <p class="sec-desc">La "A" en rojo es el elemento de diferenciación absoluta. No es decoración — es una decisión estratégica que ningún competidor en el sector replicará.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mono-stage reveal">
+    <div class="mono-cell">
+      <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+        <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+      </svg>
+      <span class="mono-cell-label">Sobre papel</span>
+    </div>
+    <div class="mono-cell inv">
+      <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <path fill="rgba(255,255,255,0.9)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+        <path fill="rgba(255,255,255,0.9)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+      </svg>
+      <span class="mono-cell-label">Sobre negro</span>
+    </div>
+    <div class="mono-cell accent">
+      <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#fff" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <path fill="rgba(255,255,255,0.6)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+        <path fill="rgba(255,255,255,0.6)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+      </svg>
+      <span class="mono-cell-label">Sobre rojo — solo excepcional</span>
+    </div>
+  </div>
+
+  <div class="anatomy-grid reveal">
+    <div class="anatomy-left">
+      <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="width:200px;height:auto;">
+        <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+        <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+      </svg>
+    </div>
+    <div class="anatomy-right">
+      <div class="anatomy-item">
+        <span class="anatomy-n">01</span>
+        <div><h4>La "A" — Rojo #D13000</h4><p>Inicial de Anton. Color exclusivo e inmutable. Jamás se cambia en versiones a color — es el activo de reconocimiento más potente de la marca.</p></div>
+      </div>
+      <div class="anatomy-item">
+        <span class="anatomy-n">02</span>
+        <div><h4>El separador "·"</h4><p>Pausa tipográfica entre nombre e inicial. Elemento de ritmo que comunica precisión y atención al detalle.</p></div>
+      </div>
+      <div class="anatomy-item">
+        <span class="anatomy-n">03</span>
+        <div><h4>La "T" — Negro o blanco</h4><p>Inicial de Tech. Cambia solo entre negro (fondos claros) y blanco (fondos oscuros). Sin grises intermedios.</p></div>
+      </div>
+      <div class="anatomy-item">
+        <span class="anatomy-n">04</span>
+        <div><h4>Standalone — ícono solo</h4><p>El monograma opera solo como favicon, ícono de app o sello cuando el contexto ya identifica a Anton Tech.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ LOGOS ══════════════════════════════ -->
+<section id="logos">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="sec-num">02</div>
+      <div>
+        <span class="eyebrow">Logotipos</span>
+        <h2 class="sec-title">SISTEMA<br>DE LOGOS</h2>
+        <p class="sec-desc">Cuatro configuraciones. La regla absoluta: "A" siempre roja. El resto adapta — negro sobre claro, blanco sobre oscuro.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-label reveal">Horizontal — Enterprise</div>
+  <div class="logo-stage reveal">
+    <div class="logo-cell logo-cell-bg-paper">
+      <svg viewBox="0 0 878.84 192.21" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#D13000" d="M32.26,1.58h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,1.58ZM64.21,69.27l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <g fill="#0A0A0A">
+          <path d="M106.59,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42L125.1,14.71h-2.37v97.58h-16.13V1.58Z"/>
+          <path d="M228.85,17.56h-27.2V1.58h73.38v15.97h-27.99v94.73h-18.19V17.56Z"/>
+          <path d="M307.45,106.44c-7.28-4.64-12.84-11.23-16.69-19.77-3.85-8.54-5.77-18.56-5.77-30.05s1.92-21.35,5.77-29.89c3.85-8.54,9.41-15.13,16.69-19.77,7.28-4.64,15.97-6.96,26.09-6.96s18.84,2.32,26.17,6.96c7.33,4.64,12.89,11.2,16.68,19.69,3.8,8.49,5.69,18.48,5.69,29.97s-1.93,21.67-5.77,30.21c-3.85,8.54-9.41,15.1-16.68,19.69s-15.97,6.88-26.1,6.88-18.82-2.32-26.09-6.96ZM355.76,85.8c5.22-7.01,7.83-16.74,7.83-29.18s-2.61-22.01-7.83-29.02c-5.22-7.01-12.63-10.52-22.22-10.52s-17,3.51-22.22,10.52c-5.22,7.01-7.83,16.68-7.83,29.02s2.63,22.17,7.91,29.18c5.27,7.01,12.65,10.52,22.14,10.52s17-3.5,22.22-10.52Z"/>
+          <path d="M399.65,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42l-29.89-97.58h-2.37v97.58h-16.13V1.58Z"/>
+          <path d="M495.8,93.94h19.93v18.35h-19.93v-18.35Z"/>
+          <path d="M555.11,17.56h-27.2V1.58h73.38v15.97h-27.99v94.73h-18.19V17.56Z"/>
+          <path d="M618.37,1.58h62.79v15.97h-44.44v30.37h41.12v15.81h-41.12v32.58h45.55v15.97h-63.89V1.58Z"/>
+          <path d="M716.74,106.52c-7.38-4.59-13.1-11.2-17.16-19.85-4.06-8.64-6.09-18.87-6.09-30.68s2.08-21.77,6.25-30.21c4.16-8.43,9.88-14.84,17.16-19.22,7.27-4.37,15.6-6.56,24.99-6.56,7.91,0,14.97,1.48,21.19,4.43,6.22,2.95,11.1,7.22,14.63,12.81,3.53,5.59,5.3,12.13,5.3,19.61v.79h-18.5v-.79c0-6.01-2.06-10.81-6.17-14.39-4.11-3.58-9.54-5.38-16.29-5.38-9.07,0-16.34,3.35-21.82,10.04-5.48,6.7-8.22,16.32-8.22,28.86s2.69,22.67,8.06,29.73c5.38,7.06,12.65,10.6,21.83,10.6,7.38,0,13.26-2.03,17.63-6.09,4.37-4.06,6.56-9.83,6.56-17.32v-.63h18.19v.63c0,8.54-1.85,15.87-5.54,21.98-3.69,6.12-8.73,10.73-15.1,13.84-6.38,3.11-13.58,4.67-21.59,4.67-9.49,0-17.93-2.29-25.3-6.88Z"/>
+          <path d="M860.5,58.67l-43.18,10.44v43.18h-18.19V1.58h18.19v51.56l43.18-10.28V1.58h18.34v110.71h-18.34v-53.61Z"/>
+        </g>
+        <g fill="rgba(10,10,10,0.35)">
+          <path d="M514.81,140.61h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/>
+          <path d="M549.26,140.61h10.87l16.2,46.05h1.17v-46.05h6.13v51.09h-11.24l-15.98-46.05h-1.02v46.05h-6.13v-51.09Z"/>
+          <path d="M604,146.59h-12.55v-5.98h32.48v5.98h-13.06v45.1h-6.86v-45.1Z"/>
+          <path d="M631.73,140.61h17.22c2.97,0,5.53.6,7.7,1.79,2.16,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.34,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM647.86,164.4c2.53,0,4.69-.77,6.5-2.3,1.8-1.53,2.7-3.73,2.7-6.6s-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/>
+          <path d="M670.48,140.61h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/>
+          <path d="M704.93,140.61h17.44c5.35,0,9.29,1.49,11.82,4.45,2.53,2.97,3.79,6.81,3.79,11.53s-1.44,8.72-4.31,11.42c-2.87,2.7-6.64,4.05-11.31,4.05h-10.58v19.63h-6.86v-51.09ZM721.28,166.15c2.87,0,5.22-.85,7.04-2.55,1.82-1.7,2.74-4.01,2.74-6.93s-.79-5.33-2.37-7.23c-1.58-1.9-4.05-2.85-7.41-2.85h-9.49v19.56h9.49Z"/>
+          <path d="M744.34,140.61h17.22c2.97,0,5.53.6,7.7,1.79,2.16,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.34,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM760.47,164.4c2.53,0,4.69-.77,6.5-2.3,1.8-1.53,2.7-3.73,2.7-6.6s-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/>
+          <path d="M781.34,186.37h6.71v-40.43h-6.71v-5.33h20.14v5.33h-6.57v40.43h6.57v5.33h-20.14v-5.33Z"/>
+          <path d="M812.03,188.01c-3.19-2.8-4.78-6.97-4.78-12.52v-2.77h6.79v2.92c0,7.4,4.01,11.09,12.04,11.09,3.41,0,6.02-.65,7.85-1.93,1.82-1.29,2.74-3.22,2.74-5.8,0-1.7-.43-3.16-1.28-4.38-.85-1.21-2.08-2.29-3.69-3.21-1.61-.92-3.79-1.97-6.57-3.14-3.6-1.41-6.48-2.67-8.65-3.79-2.17-1.12-4.03-2.63-5.58-4.52-1.56-1.9-2.34-4.23-2.34-7.01,0-2.43.66-4.64,1.97-6.61s3.27-3.54,5.88-4.71c2.6-1.17,5.7-1.75,9.3-1.75,5.4,0,9.54,1.35,12.41,4.05,2.87,2.7,4.31,6.31,4.31,10.84v2.04h-6.64v-2.04c0-2.77-.85-5-2.55-6.68-1.7-1.68-4.26-2.52-7.66-2.52-3.16,0-5.62.63-7.37,1.9-1.75,1.26-2.63,2.97-2.63,5.11,0,1.56.49,2.9,1.46,4.01.97,1.12,2.25,2.11,3.83,2.96,1.58.85,3.83,1.89,6.75,3.1,3.94,1.56,7.02,3.02,9.23,4.38,2.21,1.36,3.86,2.94,4.93,4.74,1.07,1.8,1.61,4.09,1.61,6.86,0,4.52-1.52,7.92-4.56,10.18-3.04,2.26-7.43,3.39-13.17,3.39s-10.43-1.4-13.61-4.2Z"/>
+          <path d="M850.67,140.61h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/>
+        </g>
+      </svg>
+      <span class="logo-cell-label">Sobre papel / blanco</span>
+    </div>
+    <div class="logo-cell logo-cell-bg-ink">
+      <svg viewBox="0 0 878.84 192.21" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#D13000" d="M32.26,1.58h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,1.58ZM64.21,69.27l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <g fill="#fff">
+          <path d="M106.59,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42L125.1,14.71h-2.37v97.58h-16.13V1.58Z"/>
+          <path d="M228.85,17.56h-27.2V1.58h73.38v15.97h-27.99v94.73h-18.19V17.56Z"/>
+          <path d="M307.45,106.44c-7.28-4.64-12.84-11.23-16.69-19.77-3.85-8.54-5.77-18.56-5.77-30.05s1.92-21.35,5.77-29.89c3.85-8.54,9.41-15.13,16.69-19.77,7.28-4.64,15.97-6.96,26.09-6.96s18.84,2.32,26.17,6.96c7.33,4.64,12.89,11.2,16.68,19.69,3.8,8.49,5.69,18.48,5.69,29.97s-1.93,21.67-5.77,30.21c-3.85,8.54-9.41,15.1-16.68,19.69s-15.97,6.88-26.1,6.88-18.82-2.32-26.09-6.96ZM355.76,85.8c5.22-7.01,7.83-16.74,7.83-29.18s-2.61-22.01-7.83-29.02c-5.22-7.01-12.63-10.52-22.22-10.52s-17,3.51-22.22,10.52c-5.22,7.01-7.83,16.68-7.83,29.02s2.63,22.17,7.91,29.18c5.27,7.01,12.65,10.52,22.14,10.52s17-3.5,22.22-10.52Z"/>
+          <path d="M399.65,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42l-29.89-97.58h-2.37v97.58h-16.13V1.58Z"/>
+          <path d="M495.8,93.94h19.93v18.35h-19.93v-18.35Z"/>
+          <path d="M555.11,17.56h-27.2V1.58h73.38v15.97h-27.99v94.73h-18.19V17.56Z"/>
+          <path d="M618.37,1.58h62.79v15.97h-44.44v30.37h41.12v15.81h-41.12v32.58h45.55v15.97h-63.89V1.58Z"/>
+          <path d="M716.74,106.52c-7.38-4.59-13.1-11.2-17.16-19.85-4.06-8.64-6.09-18.87-6.09-30.68s2.08-21.77,6.25-30.21c4.16-8.43,9.88-14.84,17.16-19.22,7.27-4.37,15.6-6.56,24.99-6.56,7.91,0,14.97,1.48,21.19,4.43,6.22,2.95,11.1,7.22,14.63,12.81,3.53,5.59,5.3,12.13,5.3,19.61v.79h-18.5v-.79c0-6.01-2.06-10.81-6.17-14.39-4.11-3.58-9.54-5.38-16.29-5.38-9.07,0-16.34,3.35-21.82,10.04-5.48,6.7-8.22,16.32-8.22,28.86s2.69,22.67,8.06,29.73c5.38,7.06,12.65,10.6,21.83,10.6,7.38,0,13.26-2.03,17.63-6.09,4.37-4.06,6.56-9.83,6.56-17.32v-.63h18.19v.63c0,8.54-1.85,15.87-5.54,21.98-3.69,6.12-8.73,10.73-15.1,13.84-6.38,3.11-13.58,4.67-21.59,4.67-9.49,0-17.93-2.29-25.3-6.88Z"/>
+          <path d="M860.5,58.67l-43.18,10.44v43.18h-18.19V1.58h18.19v51.56l43.18-10.28V1.58h18.34v110.71h-18.34v-53.61Z"/>
+        </g>
+        <g fill="rgba(255,255,255,0.3)">
+          <path d="M514.81,140.61h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/>
+          <path d="M549.26,140.61h10.87l16.2,46.05h1.17v-46.05h6.13v51.09h-11.24l-15.98-46.05h-1.02v46.05h-6.13v-51.09Z"/>
+          <path d="M604,146.59h-12.55v-5.98h32.48v5.98h-13.06v45.1h-6.86v-45.1Z"/>
+          <path d="M631.73,140.61h17.22c2.97,0,5.53.6,7.7,1.79,2.16,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.34,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM647.86,164.4c2.53,0,4.69-.77,6.5-2.3,1.8-1.53,2.7-3.73,2.7-6.6s-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/>
+          <path d="M670.48,140.61h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/>
+          <path d="M704.93,140.61h17.44c5.35,0,9.29,1.49,11.82,4.45,2.53,2.97,3.79,6.81,3.79,11.53s-1.44,8.72-4.31,11.42c-2.87,2.7-6.64,4.05-11.31,4.05h-10.58v19.63h-6.86v-51.09ZM721.28,166.15c2.87,0,5.22-.85,7.04-2.55,1.82-1.7,2.74-4.01,2.74-6.93s-.79-5.33-2.37-7.23c-1.58-1.9-4.05-2.85-7.41-2.85h-9.49v19.56h9.49Z"/>
+          <path d="M744.34,140.61h17.22c2.97,0,5.53.6,7.7,1.79,2.16,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.34,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM760.47,164.4c2.53,0,4.69-.77,6.5-2.3,1.8-1.53,2.7-3.73,2.7-6.6s-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/>
+          <path d="M781.34,186.37h6.71v-40.43h-6.71v-5.33h20.14v5.33h-6.57v40.43h6.57v5.33h-20.14v-5.33Z"/>
+          <path d="M812.03,188.01c-3.19-2.8-4.78-6.97-4.78-12.52v-2.77h6.79v2.92c0,7.4,4.01,11.09,12.04,11.09,3.41,0,6.02-.65,7.85-1.93,1.82-1.29,2.74-3.22,2.74-5.8,0-1.7-.43-3.16-1.28-4.38-.85-1.21-2.08-2.29-3.69-3.21-1.61-.92-3.79-1.97-6.57-3.14-3.6-1.41-6.48-2.67-8.65-3.79-2.17-1.12-4.03-2.63-5.58-4.52-1.56-1.9-2.34-4.23-2.34-7.01,0-2.43.66-4.64,1.97-6.61s3.27-3.54,5.88-4.71c2.6-1.17,5.7-1.75,9.3-1.75,5.4,0,9.54,1.35,12.41,4.05,2.87,2.7,4.31,6.31,4.31,10.84v2.04h-6.64v-2.04c0-2.77-.85-5-2.55-6.68-1.7-1.68-4.26-2.52-7.66-2.52-3.16,0-5.62.63-7.37,1.9-1.75,1.26-2.63,2.97-2.63,5.11,0,1.56.49,2.9,1.46,4.01.97,1.12,2.25,2.11,3.83,2.96,1.58.85,3.83,1.89,6.75,3.1,3.94,1.56,7.02,3.02,9.23,4.38,2.21,1.36,3.86,2.94,4.93,4.74,1.07,1.8,1.61,4.09,1.61,6.86,0,4.52-1.52,7.92-4.56,10.18-3.04,2.26-7.43,3.39-13.17,3.39s-10.43-1.4-13.61-4.2Z"/>
+          <path d="M850.67,140.61h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/>
+        </g>
+      </svg>
+      <span class="logo-cell-label">Sobre negro</span>
+    </div>
+  </div>
+
+  <div class="sub-label reveal">Vertical — Enterprise + Hogar</div>
+  <div class="logo-vert-stage reveal">
+    <div class="logo-vert-cell logo-cell-bg-paper">
+      <svg viewBox="0 0 478.23 337.86" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#D13000" d="M32.26,1.58h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,1.58ZM64.21,69.27l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <g fill="#0A0A0A"><path d="M106.59,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42L125.1,14.71h-2.37v97.58h-16.13V1.58Z"/><path d="M228.85,17.56h-27.2V1.58h73.38v15.97h-27.99v94.73h-18.19V17.56Z"/><path d="M307.45,106.44c-7.27-4.64-12.84-11.23-16.68-19.77-3.85-8.54-5.77-18.56-5.77-30.05s1.92-21.35,5.77-29.89c3.85-8.54,9.41-15.13,16.68-19.77,7.28-4.64,15.97-6.96,26.1-6.96s18.84,2.32,26.17,6.96c7.33,4.64,12.89,11.2,16.68,19.69,3.8,8.49,5.69,18.48,5.69,29.97s-1.93,21.67-5.77,30.21c-3.85,8.54-9.41,15.1-16.68,19.69-7.28,4.59-15.97,6.88-26.1,6.88s-18.82-2.32-26.1-6.96ZM355.76,85.8c5.22-7.01,7.83-16.74,7.83-29.18s-2.61-22.01-7.83-29.02c-5.22-7.01-12.63-10.52-22.22-10.52s-17,3.51-22.22,10.52c-5.22,7.01-7.83,16.68-7.83,29.02s2.63,22.17,7.91,29.18c5.27,7.01,12.65,10.52,22.14,10.52s17-3.5,22.22-10.52Z"/><path d="M399.65,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42l-29.89-97.58h-2.37v97.58h-16.13V1.58Z"/><path d="M94.58,238.79h19.93v18.35h-19.93v-18.35Z"/><path d="M153.88,162.4h-27.2v-15.97h73.38v15.97h-27.99v94.73h-18.19v-94.73Z"/><path d="M217.14,146.43h62.79v15.97h-44.44v30.36h41.12v15.82h-41.12v32.58h45.55v15.97h-63.89v-110.71Z"/><path d="M315.51,251.36c-7.38-4.59-13.1-11.2-17.16-19.85-4.06-8.64-6.09-18.87-6.09-30.68s2.08-21.77,6.25-30.21c4.16-8.43,9.89-14.84,17.16-19.22,7.28-4.37,15.6-6.56,24.99-6.56,7.91,0,14.97,1.48,21.19,4.43,6.22,2.95,11.1,7.22,14.63,12.81,3.53,5.59,5.3,12.13,5.3,19.61v.79h-18.5v-.79c0-6.01-2.06-10.81-6.17-14.39-4.11-3.58-9.54-5.38-16.29-5.38-9.07,0-16.34,3.35-21.82,10.04-5.48,6.7-8.22,16.32-8.22,28.86s2.69,22.67,8.07,29.73c5.38,7.07,12.65,10.6,21.82,10.6,7.38,0,13.26-2.03,17.63-6.09,4.37-4.06,6.56-9.83,6.56-17.32v-.63h18.19v.63c0,8.54-1.85,15.87-5.54,21.98-3.69,6.12-8.72,10.73-15.1,13.84-6.38,3.11-13.58,4.67-21.59,4.67-9.49,0-17.93-2.29-25.3-6.88Z"/><path d="M459.27,203.52l-43.18,10.44v43.18h-18.19v-110.71h18.19v51.56l43.18-10.28v-41.28h18.35v110.71h-18.35v-53.61Z"/></g>
+        <g fill="rgba(10,10,10,0.3)"><path d="M114.2,286.27h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/><path d="M148.65,286.27h10.87l16.2,46.05h1.17v-46.05h6.13v51.09h-11.24l-15.98-46.05h-1.02v46.05h-6.13v-51.09Z"/><path d="M203.38,292.25h-12.55v-5.98h32.48v5.98h-13.06v45.1h-6.86v-45.1Z"/><path d="M231.11,286.27h17.22c2.97,0,5.53.6,7.7,1.79,2.16,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.33,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM247.24,310.06c2.53,0,4.69-.77,6.5-2.3,1.8-1.53,2.7-3.73,2.7-6.6s-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/><path d="M269.87,286.27h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/><path d="M304.31,286.27h17.44c5.35,0,9.29,1.49,11.82,4.45s3.79,6.81,3.79,11.53-1.44,8.72-4.31,11.42c-2.87,2.7-6.64,4.05-11.31,4.05h-10.58v19.63h-6.86v-51.09ZM320.66,311.81c2.87,0,5.22-.85,7.04-2.55,1.82-1.7,2.74-4.01,2.74-6.93s-.79-5.33-2.37-7.23c-1.58-1.9-4.05-2.85-7.41-2.85h-9.49v19.56h9.49Z"/><path d="M343.72,286.27h17.22c2.97,0,5.53.6,7.7,1.79,2.17,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.34,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM359.85,310.06c2.53,0,4.7-.77,6.5-2.3s2.7-3.73,2.7-6.6-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/><path d="M380.72,332.03h6.71v-40.43h-6.71v-5.33h20.14v5.33h-6.57v40.43h6.57v5.33h-20.14v-5.33Z"/><path d="M411.41,333.67c-3.19-2.8-4.78-6.97-4.78-12.52v-2.77h6.79v2.92c0,7.4,4.01,11.09,12.04,11.09,3.4,0,6.02-.65,7.84-1.93,1.82-1.29,2.74-3.22,2.74-5.8,0-1.7-.43-3.16-1.28-4.38-.85-1.21-2.08-2.29-3.69-3.21-1.6-.92-3.79-1.97-6.57-3.14-3.6-1.41-6.48-2.67-8.65-3.79-2.17-1.12-4.03-2.63-5.58-4.52s-2.33-4.23-2.33-7.01c0-2.43.66-4.64,1.97-6.61s3.27-3.54,5.87-4.71,5.7-1.75,9.3-1.75c5.4,0,9.54,1.35,12.41,4.05,2.87,2.7,4.31,6.31,4.31,10.84v2.04h-6.64v-2.04c0-2.77-.85-5-2.55-6.68-1.7-1.68-4.26-2.52-7.66-2.52-3.16,0-5.62.63-7.37,1.9s-2.63,2.97-2.63,5.11c0,1.56.49,2.9,1.46,4.01.97,1.12,2.25,2.11,3.83,2.96,1.58.85,3.83,1.89,6.75,3.1,3.94,1.56,7.02,3.02,9.23,4.38,2.21,1.36,3.85,2.94,4.93,4.74,1.07,1.8,1.6,4.09,1.6,6.86,0,4.52-1.52,7.92-4.56,10.18-3.04,2.26-7.43,3.39-13.17,3.39s-10.43-1.4-13.61-4.2Z"/><path d="M450.06,286.27h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/></g>
+      </svg>
+      <span class="logo-cell-label">Enterprise — papel</span>
+    </div>
+    <div class="logo-vert-cell logo-cell-bg-ink">
+      <svg viewBox="0 0 478.23 337.86" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#D13000" d="M32.26,1.58h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,1.58ZM64.21,69.27l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <g fill="#fff"><path d="M106.59,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42L125.1,14.71h-2.37v97.58h-16.13V1.58Z"/><path d="M228.85,17.56h-27.2V1.58h73.38v15.97h-27.99v94.73h-18.19V17.56Z"/><path d="M307.45,106.44c-7.27-4.64-12.84-11.23-16.68-19.77-3.85-8.54-5.77-18.56-5.77-30.05s1.92-21.35,5.77-29.89c3.85-8.54,9.41-15.13,16.68-19.77,7.28-4.64,15.97-6.96,26.1-6.96s18.84,2.32,26.17,6.96c7.33,4.64,12.89,11.2,16.68,19.69,3.8,8.49,5.69,18.48,5.69,29.97s-1.93,21.67-5.77,30.21c-3.85,8.54-9.41,15.1-16.68,19.69-7.28,4.59-15.97,6.88-26.1,6.88s-18.82-2.32-26.1-6.96ZM355.76,85.8c5.22-7.01,7.83-16.74,7.83-29.18s-2.61-22.01-7.83-29.02c-5.22-7.01-12.63-10.52-22.22-10.52s-17,3.51-22.22,10.52c-5.22,7.01-7.83,16.68-7.83,29.02s2.63,22.17,7.91,29.18c5.27,7.01,12.65,10.52,22.14,10.52s17-3.5,22.22-10.52Z"/><path d="M399.65,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42l-29.89-97.58h-2.37v97.58h-16.13V1.58Z"/><path d="M94.58,238.79h19.93v18.35h-19.93v-18.35Z"/><path d="M153.88,162.4h-27.2v-15.97h73.38v15.97h-27.99v94.73h-18.19v-94.73Z"/><path d="M217.14,146.43h62.79v15.97h-44.44v30.36h41.12v15.82h-41.12v32.58h45.55v15.97h-63.89v-110.71Z"/><path d="M315.51,251.36c-7.38-4.59-13.1-11.2-17.16-19.85-4.06-8.64-6.09-18.87-6.09-30.68s2.08-21.77,6.25-30.21c4.16-8.43,9.89-14.84,17.16-19.22,7.28-4.37,15.6-6.56,24.99-6.56,7.91,0,14.97,1.48,21.19,4.43,6.22,2.95,11.1,7.22,14.63,12.81,3.53,5.59,5.3,12.13,5.3,19.61v.79h-18.5v-.79c0-6.01-2.06-10.81-6.17-14.39-4.11-3.58-9.54-5.38-16.29-5.38-9.07,0-16.34,3.35-21.82,10.04-5.48,6.7-8.22,16.32-8.22,28.86s2.69,22.67,8.07,29.73c5.38,7.07,12.65,10.6,21.82,10.6,7.38,0,13.26-2.03,17.63-6.09,4.37-4.06,6.56-9.83,6.56-17.32v-.63h18.19v.63c0,8.54-1.85,15.87-5.54,21.98-3.69,6.12-8.72,10.73-15.1,13.84-6.38,3.11-13.58,4.67-21.59,4.67-9.49,0-17.93-2.29-25.3-6.88Z"/><path d="M459.27,203.52l-43.18,10.44v43.18h-18.19v-110.71h18.19v51.56l43.18-10.28v-41.28h18.35v110.71h-18.35v-53.61Z"/></g>
+        <g fill="rgba(255,255,255,0.25)"><path d="M114.2,286.27h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/><path d="M148.65,286.27h10.87l16.2,46.05h1.17v-46.05h6.13v51.09h-11.24l-15.98-46.05h-1.02v46.05h-6.13v-51.09Z"/><path d="M203.38,292.25h-12.55v-5.98h32.48v5.98h-13.06v45.1h-6.86v-45.1Z"/><path d="M231.11,286.27h17.22c2.97,0,5.53.6,7.7,1.79,2.16,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.33,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM247.24,310.06c2.53,0,4.69-.77,6.5-2.3,1.8-1.53,2.7-3.73,2.7-6.6s-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/><path d="M269.87,286.27h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/><path d="M304.31,286.27h17.44c5.35,0,9.29,1.49,11.82,4.45s3.79,6.81,3.79,11.53-1.44,8.72-4.31,11.42c-2.87,2.7-6.64,4.05-11.31,4.05h-10.58v19.63h-6.86v-51.09ZM320.66,311.81c2.87,0,5.22-.85,7.04-2.55,1.82-1.7,2.74-4.01,2.74-6.93s-.79-5.33-2.37-7.23c-1.58-1.9-4.05-2.85-7.41-2.85h-9.49v19.56h9.49Z"/><path d="M343.72,286.27h17.22c2.97,0,5.53.6,7.7,1.79,2.17,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.34,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM359.85,310.06c2.53,0,4.7-.77,6.5-2.3s2.7-3.73,2.7-6.6-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/><path d="M380.72,332.03h6.71v-40.43h-6.71v-5.33h20.14v5.33h-6.57v40.43h6.57v5.33h-20.14v-5.33Z"/><path d="M411.41,333.67c-3.19-2.8-4.78-6.97-4.78-12.52v-2.77h6.79v2.92c0,7.4,4.01,11.09,12.04,11.09,3.4,0,6.02-.65,7.84-1.93,1.82-1.29,2.74-3.22,2.74-5.8,0-1.7-.43-3.16-1.28-4.38-.85-1.21-2.08-2.29-3.69-3.21-1.6-.92-3.79-1.97-6.57-3.14-3.6-1.41-6.48-2.67-8.65-3.79-2.17-1.12-4.03-2.63-5.58-4.52s-2.33-4.23-2.33-7.01c0-2.43.66-4.64,1.97-6.61s3.27-3.54,5.87-4.71,5.7-1.75,9.3-1.75c5.4,0,9.54,1.35,12.41,4.05,2.87,2.7,4.31,6.31,4.31,10.84v2.04h-6.64v-2.04c0-2.77-.85-5-2.55-6.68-1.7-1.68-4.26-2.52-7.66-2.52-3.16,0-5.62.63-7.37,1.9s-2.63,2.97-2.63,5.11c0,1.56.49,2.9,1.46,4.01.97,1.12,2.25,2.11,3.83,2.96,1.58.85,3.83,1.89,6.75,3.1,3.94,1.56,7.02,3.02,9.23,4.38,2.21,1.36,3.85,2.94,4.93,4.74,1.07,1.8,1.6,4.09,1.6,6.86,0,4.52-1.52,7.92-4.56,10.18-3.04,2.26-7.43,3.39-13.17,3.39s-10.43-1.4-13.61-4.2Z"/><path d="M450.06,286.27h27.66v5.98h-20.8v16.06h19.12v6.06h-19.12v17.01h21.31v5.98h-28.17v-51.09Z"/></g>
+      </svg>
+      <span class="logo-cell-label">Enterprise — negro</span>
+    </div>
+    <div class="logo-vert-cell logo-cell-bg-paper">
+      <svg viewBox="0 0 477.62 338.51" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#D13000" d="M32.26,1.58h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,1.58ZM64.21,69.27l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <g fill="#0A0A0A"><path d="M106.59,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42L125.1,14.71h-2.37v97.58h-16.13V1.58Z"/><path d="M228.85,17.55h-27.2V1.58h73.38v15.97h-27.99v94.73h-18.19V17.55Z"/><path d="M307.45,106.44c-7.27-4.64-12.84-11.23-16.68-19.77-3.85-8.54-5.77-18.56-5.77-30.05s1.92-21.35,5.77-29.89c3.85-8.54,9.41-15.13,16.68-19.77,7.28-4.64,15.97-6.96,26.1-6.96s18.84,2.32,26.17,6.96c7.33,4.64,12.89,11.2,16.68,19.69,3.8,8.49,5.69,18.48,5.69,29.97s-1.93,21.67-5.77,30.21c-3.85,8.54-9.41,15.1-16.68,19.69-7.28,4.59-15.97,6.88-26.1,6.88s-18.82-2.32-26.1-6.96ZM355.76,85.8c5.22-7.01,7.83-16.74,7.83-29.18s-2.61-22.01-7.83-29.02c-5.22-7.01-12.63-10.52-22.22-10.52s-17,3.51-22.22,10.52c-5.22,7.01-7.83,16.68-7.83,29.02s2.63,22.17,7.91,29.18c5.27,7.01,12.65,10.52,22.14,10.52s17-3.5,22.22-10.52Z"/><path d="M399.65,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42l-29.89-97.58h-2.37v97.58h-16.13V1.58Z"/><path d="M94.58,238.79h19.93v18.35h-19.93v-18.35Z"/><path d="M153.88,162.4h-27.2v-15.97h73.38v15.97h-27.99v94.73h-18.19v-94.73Z"/><path d="M217.14,146.43h62.79v15.97h-44.44v30.37h41.12v15.82h-41.12v32.58h45.55v15.97h-63.89v-110.71Z"/><path d="M315.51,251.36c-7.38-4.59-13.1-11.2-17.16-19.85-4.06-8.64-6.09-18.87-6.09-30.68s2.08-21.77,6.25-30.21c4.16-8.43,9.89-14.84,17.16-19.21,7.28-4.37,15.6-6.56,24.99-6.56,7.91,0,14.97,1.48,21.19,4.43,6.22,2.95,11.1,7.22,14.63,12.81,3.53,5.59,5.3,12.13,5.3,19.61v.79h-18.5v-.79c0-6.01-2.06-10.81-6.17-14.39-4.11-3.58-9.54-5.38-16.29-5.38-9.07,0-16.34,3.35-21.82,10.04-5.48,6.7-8.22,16.32-8.22,28.86s2.69,22.67,8.07,29.73c5.38,7.07,12.65,10.6,21.82,10.6,7.38,0,13.26-2.03,17.63-6.09,4.37-4.06,6.56-9.83,6.56-17.32v-.63h18.19v.63c0,8.54-1.85,15.87-5.54,21.98-3.69,6.12-8.72,10.73-15.1,13.84-6.38,3.11-13.58,4.67-21.59,4.67-9.49,0-17.93-2.29-25.3-6.88Z"/><path d="M459.27,203.52l-43.18,10.44v43.18h-18.19v-110.71h18.19v51.56l43.18-10.28v-41.28h18.35v110.71h-18.35v-53.61Z"/></g>
+        <g fill="rgba(10,10,10,0.3)"><path d="M286.4,312.45l-21.89,5.11v20.44h-6.86v-51.09h6.86v24.6l21.89-5.04v-19.56h6.86v51.09h-6.86v-25.54Z"/><path d="M311.4,335.26c-3.28-2.17-5.78-5.22-7.48-9.16-1.7-3.94-2.55-8.51-2.55-13.72s.85-9.85,2.55-13.79c1.7-3.94,4.2-6.99,7.48-9.16,3.28-2.16,7.24-3.25,11.86-3.25s8.58,1.08,11.86,3.25c3.28,2.17,5.78,5.22,7.48,9.16,1.7,3.94,2.55,8.54,2.55,13.79s-.85,9.84-2.55,13.76c-1.7,3.92-4.2,6.96-7.48,9.12-3.28,2.17-7.24,3.25-11.86,3.25s-8.57-1.08-11.86-3.25ZM334.35,326.76c2.58-3.5,3.87-8.3,3.87-14.38s-1.29-10.89-3.87-14.41c-2.58-3.53-6.28-5.29-11.09-5.29s-8.51,1.76-11.09,5.29c-2.58,3.53-3.87,8.33-3.87,14.41s1.29,10.88,3.87,14.38c2.58,3.5,6.28,5.25,11.09,5.25s8.51-1.75,11.09-5.25Z"/><path d="M358.22,331.58c-4.04-4.62-6.06-11.02-6.06-19.2,0-5.35.89-10,2.66-13.94,1.78-3.94,4.31-6.97,7.59-9.09,3.28-2.12,7.14-3.17,11.57-3.17,3.65,0,6.86.69,9.63,2.08,2.77,1.39,4.91,3.35,6.42,5.87,1.51,2.53,2.26,5.45,2.26,8.76v.29h-6.86v-.29c0-3.16-1.03-5.66-3.1-7.48s-4.81-2.74-8.21-2.74c-4.72,0-8.41,1.75-11.06,5.25-2.65,3.5-3.98,8.37-3.98,14.6s1.39,11.09,4.16,14.6c2.77,3.5,6.88,5.28,12.33,5.33l12.04-10.15v-5.25h-15.33v-4.67h20.51v25.62h-5.18v-9.56l-11.97,10.07c-7.59,0-13.41-2.31-17.44-6.93Z"/><path d="M413.68,286.91h11.31l15.69,51.09h-6.86l-4.31-13.79-21.31,3.87-2.85,9.93h-7.01l15.33-51.09ZM428.06,318.88l-8.03-26.78h-1.46l-8.98,29.92,18.47-3.14Z"/><path d="M446.01,286.91h17.22c2.97,0,5.53.6,7.7,1.79,2.17,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.34,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM462.14,310.7c2.53,0,4.7-.77,6.5-2.3s2.7-3.73,2.7-6.6-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/></g>
+      </svg>
+      <span class="logo-cell-label">Hogar — papel</span>
+    </div>
+    <div class="logo-vert-cell logo-cell-bg-red">
+      <svg viewBox="0 0 477.62 338.51" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#fff" d="M32.26,1.58h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,1.58ZM64.21,69.27l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+        <g fill="rgba(255,255,255,0.85)"><path d="M106.59,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42L125.1,14.71h-2.37v97.58h-16.13V1.58Z"/><path d="M228.85,17.55h-27.2V1.58h73.38v15.97h-27.99v94.73h-18.19V17.55Z"/><path d="M307.45,106.44c-7.27-4.64-12.84-11.23-16.68-19.77-3.85-8.54-5.77-18.56-5.77-30.05s1.92-21.35,5.77-29.89c3.85-8.54,9.41-15.13,16.68-19.77,7.28-4.64,15.97-6.96,26.1-6.96s18.84,2.32,26.17,6.96c7.33,4.64,12.89,11.2,16.68,19.69,3.8,8.49,5.69,18.48,5.69,29.97s-1.93,21.67-5.77,30.21c-3.85,8.54-9.41,15.1-16.68,19.69-7.28,4.59-15.97,6.88-26.1,6.88s-18.82-2.32-26.1-6.96ZM355.76,85.8c5.22-7.01,7.83-16.74,7.83-29.18s-2.61-22.01-7.83-29.02c-5.22-7.01-12.63-10.52-22.22-10.52s-17,3.51-22.22,10.52c-5.22,7.01-7.83,16.68-7.83,29.02s2.63,22.17,7.91,29.18c5.27,7.01,12.65,10.52,22.14,10.52s17-3.5,22.22-10.52Z"/><path d="M399.65,1.58h28.47l30.37,97.42h2.85V1.58h16.13v110.71h-29.42l-29.89-97.58h-2.37v97.58h-16.13V1.58Z"/><path d="M94.58,238.79h19.93v18.35h-19.93v-18.35Z"/><path d="M153.88,162.4h-27.2v-15.97h73.38v15.97h-27.99v94.73h-18.19v-94.73Z"/><path d="M217.14,146.43h62.79v15.97h-44.44v30.37h41.12v15.82h-41.12v32.58h45.55v15.97h-63.89v-110.71Z"/><path d="M315.51,251.36c-7.38-4.59-13.1-11.2-17.16-19.85-4.06-8.64-6.09-18.87-6.09-30.68s2.08-21.77,6.25-30.21c4.16-8.43,9.89-14.84,17.16-19.21,7.28-4.37,15.6-6.56,24.99-6.56,7.91,0,14.97,1.48,21.19,4.43,6.22,2.95,11.1,7.22,14.63,12.81,3.53,5.59,5.3,12.13,5.3,19.61v.79h-18.5v-.79c0-6.01-2.06-10.81-6.17-14.39-4.11-3.58-9.54-5.38-16.29-5.38-9.07,0-16.34,3.35-21.82,10.04-5.48,6.7-8.22,16.32-8.22,28.86s2.69,22.67,8.07,29.73c5.38,7.07,12.65,10.6,21.82,10.6,7.38,0,13.26-2.03,17.63-6.09,4.37-4.06,6.56-9.83,6.56-17.32v-.63h18.19v.63c0,8.54-1.85,15.87-5.54,21.98-3.69,6.12-8.72,10.73-15.1,13.84-6.38,3.11-13.58,4.67-21.59,4.67-9.49,0-17.93-2.29-25.3-6.88Z"/><path d="M459.27,203.52l-43.18,10.44v43.18h-18.19v-110.71h18.19v51.56l43.18-10.28v-41.28h18.35v110.71h-18.35v-53.61Z"/></g>
+        <g fill="rgba(255,255,255,0.4)"><path d="M286.4,312.45l-21.89,5.11v20.44h-6.86v-51.09h6.86v24.6l21.89-5.04v-19.56h6.86v51.09h-6.86v-25.54Z"/><path d="M311.4,335.26c-3.28-2.17-5.78-5.22-7.48-9.16-1.7-3.94-2.55-8.51-2.55-13.72s.85-9.85,2.55-13.79c1.7-3.94,4.2-6.99,7.48-9.16,3.28-2.16,7.24-3.25,11.86-3.25s8.58,1.08,11.86,3.25c3.28,2.17,5.78,5.22,7.48,9.16,1.7,3.94,2.55,8.54,2.55,13.79s-.85,9.84-2.55,13.76c-1.7,3.92-4.2,6.96-7.48,9.12-3.28,2.17-7.24,3.25-11.86,3.25s-8.57-1.08-11.86-3.25ZM334.35,326.76c2.58-3.5,3.87-8.3,3.87-14.38s-1.29-10.89-3.87-14.41c-2.58-3.53-6.28-5.29-11.09-5.29s-8.51,1.76-11.09,5.29c-2.58,3.53-3.87,8.33-3.87,14.41s1.29,10.88,3.87,14.38c2.58,3.5,6.28,5.25,11.09,5.25s8.51-1.75,11.09-5.25Z"/><path d="M358.22,331.58c-4.04-4.62-6.06-11.02-6.06-19.2,0-5.35.89-10,2.66-13.94,1.78-3.94,4.31-6.97,7.59-9.09,3.28-2.12,7.14-3.17,11.57-3.17,3.65,0,6.86.69,9.63,2.08,2.77,1.39,4.91,3.35,6.42,5.87,1.51,2.53,2.26,5.45,2.26,8.76v.29h-6.86v-.29c0-3.16-1.03-5.66-3.1-7.48s-4.81-2.74-8.21-2.74c-4.72,0-8.41,1.75-11.06,5.25-2.65,3.5-3.98,8.37-3.98,14.6s1.39,11.09,4.16,14.6c2.77,3.5,6.88,5.28,12.33,5.33l12.04-10.15v-5.25h-15.33v-4.67h20.51v25.62h-5.18v-9.56l-11.97,10.07c-7.59,0-13.41-2.31-17.44-6.93Z"/><path d="M413.68,286.91h11.31l15.69,51.09h-6.86l-4.31-13.79-21.31,3.87-2.85,9.93h-7.01l15.33-51.09ZM428.06,318.88l-8.03-26.78h-1.46l-8.98,29.92,18.47-3.14Z"/><path d="M446.01,286.91h17.22c2.97,0,5.53.6,7.7,1.79,2.17,1.19,3.82,2.84,4.96,4.93,1.14,2.09,1.72,4.45,1.72,7.08,0,2.87-.78,5.39-2.34,7.55-1.56,2.17-3.6,3.61-6.13,4.34h5.47l2.85,25.4h-6.64l-2.48-21.75h-15.47v21.75h-6.86v-51.09ZM462.14,310.7c2.53,0,4.7-.77,6.5-2.3s2.7-3.73,2.7-6.6-.84-5.07-2.52-6.61c-1.68-1.53-4.03-2.3-7.04-2.3h-8.9v17.81h9.27Z"/></g>
+      </svg>
+      <span class="logo-cell-label" style="color:rgba(255,255,255,0.4);">Hogar — rojo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ COLOR ══════════════════════════════ -->
+<section id="color">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="sec-num">03</div>
+      <div>
+        <span class="eyebrow">Paleta</span>
+        <h2 class="sec-title">TRES<br>COLORES.</h2>
+        <p class="sec-desc">Negro. Papel. Rojo. Todo lo demás es ruido. La sobriedad es el mensaje — el rojo es el golpe.</p>
+      </div>
+    </div>
+  </div>
+  <div class="color-stage reveal">
+    <div class="color-cell" style="background:var(--ink); color:#fff;">
+      <h4>Negro</h4>
+      <span class="hex">#0A0A0A</span>
+      <p>Autoridad. Base. Sin matices.</p>
+    </div>
+    <div class="color-cell" style="background:var(--paper);">
+      <h4>Papel</h4>
+      <span class="hex">#F5F4F0</span>
+      <p>Superficie. Blanco editorial con temperatura.</p>
+    </div>
+    <div class="color-cell" style="background:var(--red); color:#fff; border-right:none;">
+      <h4 style="font-size:3rem;">Rojo</h4>
+      <span class="hex">#D13000</span>
+      <p>El único color. Acción. Acento. La "A".</p>
+    </div>
+  </div>
+  <div class="color-usage-row reveal">
+    <div class="cu-cell">
+      <div class="cu-dot" style="background:var(--red);"></div>
+      <h4>Rojo — Solo la "A" y acciones</h4>
+      <p>#D13000 está reservado para la "A" del monograma, botones de llamada a la acción y acentos únicos. No como fondo general.</p>
+    </div>
+    <div class="cu-cell">
+      <div class="cu-dot" style="background:var(--ink);"></div>
+      <h4>Negro — Estructura y texto</h4>
+      <p>#0A0A0A es el color base de tipografía, bordes estructurales y fondos oscuros de sección. Nunca gris intermedio.</p>
+    </div>
+    <div class="cu-cell" style="border-right:none;">
+      <div class="cu-dot" style="background:var(--paper); border:1px solid var(--rule);"></div>
+      <h4>Papel — Superficies y fondo</h4>
+      <p>#F5F4F0 es el único blanco permitido. No #FFFFFF puro — el papel tiene temperatura cálida que suaviza la dureza del negro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ TIPOGRAFÍA ══════════════════════════════ -->
+<section id="tipografia">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="sec-num">04</div>
+      <div>
+        <span class="eyebrow">Tipografía</span>
+        <h2 class="sec-title">DOS<br>VOCES.</h2>
+        <p class="sec-desc">Bebas Neue para impacto y arquitectura visual. DM Sans para legibilidad y comunicación. DM Mono para datos y etiquetas de sistema.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="type-hero reveal">
+    <div class="type-display-sample">INFRAESTRUCTURA<br><span>CONFIABLE.</span></div>
+    <div class="type-note">Bebas Neue — Display / Headlines</div>
+  </div>
+
+  <div class="type-grid reveal">
+    <div class="type-cell">
+      <div class="type-cell-label">DM Sans — Texto y cuerpo</div>
+      <div class="type-scale-row">
+        <span class="ts-label">H2 — 700</span>
+        <span style="font-size:22px; font-weight:700; letter-spacing:-0.02em;">Soluciones IT</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="ts-label">H3 — 500</span>
+        <span style="font-size:16px; font-weight:500;">Mantenimiento preventivo</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="ts-label">Body — 400</span>
+        <span style="font-size:15px; font-weight:300; line-height:1.6;">Anton Tech provee soporte técnico empresarial con tiempo de respuesta garantizado.</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="ts-label">Small — 300</span>
+        <span style="font-size:12px; font-weight:300; opacity:0.5;">Términos y condiciones del servicio.</span>
+      </div>
+    </div>
+    <div class="type-cell">
+      <div class="type-cell-label">DM Mono — Datos y sistema</div>
+      <div class="type-scale-row">
+        <span class="ts-label">Código</span>
+        <span style="font-family:'DM Mono',monospace; font-size:13px; color:var(--red);">TICKET #AT-2025-0847</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="ts-label">Label</span>
+        <span style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase;">Enterprise · Hogar</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="ts-label">Eyebrow</span>
+        <span style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:var(--red);">Sección 04 — Tipo</span>
+      </div>
+      <div class="type-scale-row">
+        <span class="ts-label">Mono badge</span>
+        <span style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.1em; border:1px solid var(--rule); padding:3px 8px;">STATUS: ACTIVE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ SUBMARCAS ══════════════════════════════ -->
+<section id="submarcas">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="sec-num">05</div>
+      <div>
+        <span class="eyebrow">Arquitectura</span>
+        <h2 class="sec-title">SUBMARCAS.</h2>
+        <p class="sec-desc">Anton Tech como paraguas. Cada submarca comparte el símbolo y la tipografía — el descriptor es el único diferenciador.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="submarca-stage reveal">
+    <div class="sub-card">
+      <div class="sub-card-top" style="background:var(--ink);">
+        <span class="sub-badge" style="color:var(--red); border-color:var(--red);">Enterprise</span>
+        <div class="sub-name" style="color:#fff;">ANTON<br>TECH<br><span style="color:var(--red);">ENTERPRISE</span></div>
+      </div>
+      <div class="sub-card-body">
+        <p>Servicios IT para empresas y corporativos con infraestructura crítica.</p>
+        <ul>
+          <li>Mantenimiento de servidores y redes</li>
+          <li>Soporte IT con SLA garantizado</li>
+          <li>Seguridad y respaldo de datos</li>
+          <li>Infraestructura en la nube</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-card">
+      <div class="sub-card-top" style="background:var(--paper); border-bottom:1px solid var(--rule);">
+        <span class="sub-badge" style="color:var(--ink); border-color:var(--ink);">Hogar</span>
+        <div class="sub-name" style="color:var(--ink);">ANTON<br>TECH<br><span style="color:var(--red);">HOGAR</span></div>
+      </div>
+      <div class="sub-card-body">
+        <p>Soporte técnico personal para dispositivos y redes domésticas.</p>
+        <ul>
+          <li>Reparación de dispositivos personales</li>
+          <li>Configuración de redes WiFi</li>
+          <li>Asesoría y compra de equipos</li>
+          <li>Soporte remoto y en sitio</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-card" style="opacity:0.4;">
+      <div class="sub-card-top" style="background:var(--paper); border-bottom:1px dashed var(--rule);">
+        <span class="sub-badge" style="color:var(--ink); border-color:var(--ink); border-style:dashed;">Futuro</span>
+        <div class="sub-name" style="color:var(--ink);">ANTON<br>TECH<br><span>INDUSTRIAL</span></div>
+      </div>
+      <div class="sub-card-body">
+        <p>Reservado. Maquinaria, sistemas SCADA y mantenimiento industrial.</p>
+        <ul>
+          <li>Sistemas PLC y automatización</li>
+          <li>Mantenimiento de maquinaria CNC</li>
+          <li>Control industrial</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ APLICACIONES ══════════════════════════════ -->
+<section id="aplicaciones">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <span class="eyebrow">Aplicaciones</span>
+      <div>
+        <h2 class="sec-title">LA MARCA<br>EN USO.</h2>
+        <p class="sec-desc">Digital, impreso, comunicaciones. El sistema funciona en cualquier soporte porque es extremadamente simple.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-stage reveal">
+    <!-- Tarjeta frente -->
+    <div class="app-cell">
+      <div class="app-cell-label">Tarjeta de presentación — frente</div>
+      <div style="padding:2rem;">
+        <div class="bc-front">
+          <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:36px;width:auto;">
+            <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+            <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+            <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+          </svg>
+          <div>
+            <div class="bc-name">Carlos Herrera</div>
+            <div class="bc-role">Director Técnico · Enterprise</div>
+            <div class="bc-contact">+52 33 1234 5678<br>carlos@antontech.mx</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Tarjeta reverso -->
+    <div class="app-cell">
+      <div class="app-cell-label">Tarjeta de presentación — reverso</div>
+      <div style="padding:2rem;">
+        <div class="bc-back">
+          <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:44px;width:auto;">
+            <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+            <path fill="rgba(255,255,255,0.85)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+            <path fill="rgba(255,255,255,0.85)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+          </svg>
+          <div>
+            <div class="bc-back-url">antontech.mx</div>
+            <div class="bc-back-tag">Infraestructura · Soporte · Confianza</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Website -->
+    <div class="app-cell full">
+      <div class="app-cell-label">Sitio web — mockup</div>
+      <div class="web-wrap">
+        <div class="web-bar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:18px;width:auto;">
+              <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+              <path fill="rgba(255,255,255,0.85)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+              <path fill="rgba(255,255,255,0.85)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+            </svg>
+            <span style="font-family:'Bebas Neue',sans-serif; font-size:18px; color:#fff; letter-spacing:0.06em;">ANTON TECH</span>
+          </div>
+          <div style="display:flex;gap:20px;">
+            <span style="font-size:11px;color:rgba(255,255,255,0.25);">Servicios</span>
+            <span style="font-size:11px;color:rgba(255,255,255,0.25);">Enterprise</span>
+            <span style="font-size:11px;color:rgba(255,255,255,0.25);">Hogar</span>
+            <span style="font-size:11px;color:rgba(255,255,255,0.25);">Contacto</span>
+          </div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; font-weight:500; background:var(--red); color:#fff; padding:7px 16px; letter-spacing:0.06em; text-transform:uppercase;">Diagnóstico →</div>
+        </div>
+        <div class="web-hero-pad">
+          <div class="web-kicker">Proveedor tecnológico B2B · Guadalajara</div>
+          <div class="web-h1">MANTENIMIENTO IT<br>SIN INTERRUPCIONES.</div>
+          <div class="web-sub">Infraestructura · Soporte · Redes · Seguridad</div>
+          <div class="web-cta">Conoce nuestros servicios →</div>
+        </div>
+        <div class="web-tiles">
+          <div class="web-tile">
+            <div class="web-tile-n">01</div>
+            <div class="web-tile-t">Infraestructura IT</div>
+            <div class="web-tile-s">Servidores y redes</div>
+          </div>
+          <div class="web-tile">
+            <div class="web-tile-n">02</div>
+            <div class="web-tile-t">Seguridad IT</div>
+            <div class="web-tile-s">Monitoreo y backups</div>
+          </div>
+          <div class="web-tile">
+            <div class="web-tile-n">03</div>
+            <div class="web-tile-t">Soporte técnico</div>
+            <div class="web-tile-s">SLA garantizado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Email sig -->
+    <div class="app-cell">
+      <div class="app-cell-label">Firma de correo electrónico</div>
+      <div class="email-wrap">
+        <div class="email-from">De: carlos@antontech.mx · Para: cliente@empresa.com</div>
+        <div class="email-body">Estimado equipo,<br><br>Adjunto el reporte de mantenimiento preventivo del mes de enero. El próximo servicio está programado para el 15 de febrero...</div>
+        <div class="email-sig">
+          <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:28px;width:auto;flex-shrink:0;">
+            <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+            <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+            <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+          </svg>
+          <div>
+            <div class="sig-name">Carlos Herrera</div>
+            <div class="sig-role">Director Técnico · Anton Tech Enterprise</div>
+            <a class="sig-url">antontech.mx</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Badges -->
+    <div class="app-cell">
+      <div class="app-cell-label">Badges y etiquetas</div>
+      <div class="badges-wrap">
+        <div class="at-badge" style="background:var(--red); color:#fff;">
+          <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:14px;width:auto;">
+            <path fill="#fff" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+            <path fill="rgba(255,255,255,0.6)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+            <path fill="rgba(255,255,255,0.6)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+          </svg>
+          Enterprise
+        </div>
+        <div class="at-badge" style="background:var(--ink); color:#fff;">
+          <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:14px;width:auto;">
+            <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+            <path fill="rgba(255,255,255,0.85)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+            <path fill="rgba(255,255,255,0.85)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+          </svg>
+          Hogar
+        </div>
+        <div class="at-badge" style="background:var(--paper); color:var(--ink); border:1.5px solid var(--ink);">
+          <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:14px;width:auto;">
+            <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+            <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+            <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+          </svg>
+          Verificado
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ USO ══════════════════════════════ -->
+<section id="uso">
+  <div class="section-inner">
+    <div class="sec-header reveal">
+      <div class="sec-num">06</div>
+      <div>
+        <span class="eyebrow">Restricciones</span>
+        <h2 class="sec-title">QUÉ SÍ.<br>QUÉ NO.</h2>
+        <p class="sec-desc">Tres reglas absolutas. El sistema es simple — violarlo es fácil de detectar.</p>
+      </div>
+    </div>
+  </div>
+  <div class="uso-stage reveal">
+    <div class="uso-card">
+      <div class="uso-visual" style="background:var(--paper);">
+        <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:auto;">
+          <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+          <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+          <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+        </svg>
+      </div>
+      <div class="uso-footer"><span class="uso-ok">SÍ</span><p>"A" siempre roja. En fondos claros, la "T" y el separador en negro #0A0A0A.</p></div>
+    </div>
+    <div class="uso-card">
+      <div class="uso-visual" style="background:var(--ink);">
+        <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:auto;">
+          <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+          <path fill="rgba(255,255,255,0.9)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+          <path fill="rgba(255,255,255,0.9)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+        </svg>
+      </div>
+      <div class="uso-footer"><span class="uso-ok">SÍ</span><p>En fondos oscuros, "T" y separador en blanco. La "A" nunca cambia.</p></div>
+    </div>
+    <div class="uso-card">
+      <div class="uso-visual" style="background:var(--paper);">
+        <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:auto; opacity:0.2;">
+          <path fill="#0A0A0A" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+          <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+          <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+        </svg>
+      </div>
+      <div class="uso-footer"><span class="uso-no">NO</span><p>Todo en un color — la "A" pierde su carácter distintivo y la marca se vuelve genérica.</p></div>
+    </div>
+    <div class="uso-card">
+      <div class="uso-visual" style="background:var(--paper);">
+        <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:auto; transform:skewX(-12deg) scaleY(0.85);">
+          <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+          <path fill="#0A0A0A" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+          <path fill="#0A0A0A" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+        </svg>
+      </div>
+      <div class="uso-footer"><span class="uso-no">NO</span><p>No distorsionar, estirar, rotar ni transformar el símbolo. Archivos originales siempre.</p></div>
+    </div>
+    <div class="uso-card">
+      <div class="uso-visual" style="background: linear-gradient(135deg,#2563eb,#7c3aed);">
+        <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:auto; opacity:0.6;">
+          <path fill="#fff" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+          <path fill="rgba(255,255,255,0.6)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+          <path fill="rgba(255,255,255,0.6)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+        </svg>
+      </div>
+      <div class="uso-footer"><span class="uso-no">NO</span><p>Nunca sobre fondos fuera de la paleta oficial (gradientes, fotografías, colores ajenos).</p></div>
+    </div>
+    <div class="uso-card">
+      <div class="uso-visual" style="background:var(--red);">
+        <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg" style="height:60px;width:auto;">
+          <path fill="#fff" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+          <path fill="rgba(255,255,255,0.55)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+          <path fill="rgba(255,255,255,0.55)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+        </svg>
+      </div>
+      <div class="uso-footer"><span class="uso-ok">SÍ</span><p>Sobre rojo en casos excepcionales: "A" en blanco. La distinción de color se pierde pero es aceptable.</p></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <svg viewBox="0 0 210.18 110.71" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#D13000" d="M32.26,0h29.57l33.05,110.71h-18.19l-8.86-28.94-43.49,8.38-5.69,20.56H0L32.26,0ZM64.21,67.69l-15.66-54.09h-3.32l-17.71,60.57,36.69-6.48Z"/>
+      <path fill="rgba(255,255,255,0.4)" d="M104.7,92.36h19.93v18.35h-19.93v-18.35Z"/>
+      <path fill="rgba(255,255,255,0.4)" d="M164,15.97h-27.2V0h73.38v15.97h-27.99v94.73h-18.19V15.97Z"/>
+    </svg>
+    <p>© 2025 Anton Tech<br>Uso interno · Confidencial<br>Identidad: Fount Design / Fount Collective</p>
+  </div>
+  <div class="footer-col">
+    <h5>Colores</h5>
+    <ul>
+      <li>#D13000 — Rojo</li>
+      <li>#0A0A0A — Negro</li>
+      <li>#F5F4F0 — Papel</li>
+    </ul>
+  </div>
+  <div class="footer-meta">
+    Brand Guidelines v1.0<br>
+    Enterprise · Hogar<br>
+    Bebas Neue + DM Sans<br>
+    antontech.mx
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
